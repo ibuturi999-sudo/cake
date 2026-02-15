@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="description" content="HERS'CAKE - Bakery premium dengan kue bolu fresh setiap hari, 100% halal, bahan premium.">
+  <title>HERS'CAKE - Bakery Premium</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            butter: '#F4E4C1',
+            'soft-brown': '#8B6F47',
+            'warm-cream': '#FFF8E7',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    #lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    #lightbox.active {
+      display: flex;
+    }
+
+    #lightbox-img {
+      max-width: 92vw;
+      max-height: 92vh;
+      max-height: 92dvh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      animation: zoomIn 0.25s ease-out;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    #lightbox-close {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.6);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 100000;
+      font-weight: 300;
+      line-height: 1;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    #lightbox-close:active {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(0.95);
+    }
+
+    .product-image {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .product-image:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 768px) {
+      #lightbox-img {
+        max-width: 95vw;
+        max-height: 85vh;
+        max-height: 85dvh;
+      }
+
+      #lightbox-close {
+        top: 10px;
+        right: 10px;
+        font-size: 36px;
+        width: 46px;
+        height: 46px;
+      }
+
+      .product-card {
+        -webkit-tap-highlight-color: transparent;
+      }
+    }
+
+    body.lightbox-open {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body class="bg-warm-cream">
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button id="lightbox-close" aria-label="Close image preview" type="button">×</button>
+  <img id="lightbox-img" src="" alt="Product preview">
+</div>
+
+<section class="border-b border-gray-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center">
+    <span class="inline-block mb-3 sm:mb-4 text-xs sm:text-sm font-semibold text-soft-brown uppercase">
+      Bakery Premium
+    </span>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-soft-brown mb-3 sm:mb-4">
+      HERS'CAKE
+    </h1>
+    <p class="text-sm sm:text-base text-gray-600 max-w-xl mx-auto mb-6 px-4">
+      Kue bolu lembut, dibuat fresh setiap hari.
+      <span class="font-semibold">100% Halal</span> &amp; bahan premium.
+    </p>
+
+    <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 px-4">
+      <a href="#menu" class="bg-yellow-500 hover:bg-yellow-600 px-6 sm:px-8 py-3 rounded-full font-semibold text-sm sm:text-base transition-colors">
+        Lihat Menu 🍰
+      </a>
+      <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+         class="border-2 border-green-500 text-green-600 hover:bg-green-50 px-6 sm:px-8 py-3 rounded-full font-semibold text-sm sm:text-base transition-colors">
+        Chat WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="py-10 sm:py-14 px-4">
+  <h2 class="text-xl sm:text-2xl font-bold text-center text-soft-brown mb-8 sm:mb-10">
+    21 Varian Favorit
+  </h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-6xl mx-auto">
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/8TlhrUU.png" alt="Bolu Full Coklat" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Full Coklat 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Coklat premium melimpah</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/5fqyNzf.png" alt="Kue Ulang Tahun" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Lapis Surabaya 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Custom &amp; elegan</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/Ybc3zG8.png" alt="Bolu Black Forest" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Black Forest 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Coklat dengan cherry segar</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/8kwmZOJ.png" alt="Bolu Full Coklat" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Full Coklat 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Coklat premium melimpah</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/M6GBokW.png" alt="Lapis Surabaya" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Lapis Surabaya 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Berlapis lembut dan legit</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/J055w3s.png" alt="Bolu Tiramisu" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Tiramisu 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Kopi dan mascarpone</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/FcFn8C3.png" alt="Bolu Black Forest" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Black Forest 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Klasik yang selalu favorit</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/JelwCFG.png" alt="Bolu Pandan" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Full coklat 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Harum pandan alami</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/iyTaZt0.png" alt="Bolu Segar" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Lpais Surabaya 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Lembut dan segar</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/xwzDcaE.png" alt="Bolu Coklat Berry" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Full Coklat 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Perpaduan coklat dan berry</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/ef4Mxyj.png" alt="Bolu Manis" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Lapis Surabaya 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Manis pas dan lembut</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/lpg8s73.png" alt="Bolu Coklat Premium" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Fondan 20</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Coklat berkualitas tinggi</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 600.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/p1XqYwv.png" alt="Bolu Mini" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Full coklat 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Ukuran pas untuk cemilan</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/c6xKf5x.png" alt="Bolu Ungu" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Lapis Surabaya 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Ubi ungu natural</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/9SGH2fo.png" alt="Bolu Red Velvet" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Red Velvet 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Merah merona dan lembut</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/pbxGNgZ.png" alt="Bolu Coklat Spesial" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Coklat Spesial 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Rasa coklat istimewa</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/lLSGUTL.png" alt="Bolu Merah" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu full choklat 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Strawberry segar</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/8sCFwQX.png" alt="Bolu Coklat" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Coklat 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Favorit sepanjang masa</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/twSsMmp.png" alt="Bolu Keju" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu full choklat a 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Keju meleleh di lidah</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 75.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+      <div class="h-48 sm:h-56 flex items-center justify-center bg-gray-50">
+        <img src="https://i.imgur.com/Mmlh2BL.png" alt="Bolu Double" class="max-h-full max-w-full object-contain product-image">
+      </div>
+      <div class="p-4 sm:p-5">
+        <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">Bolu Full Choklat a 12 cm</h3>
+        <p class="text-xs sm:text-sm text-gray-600 mb-1">Perpaduan rasa yang lembut</p>
+        <p class="text-xs text-green-600 mb-2">✔ Halal • ✔ Bahan Premium</p>
+        <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">Rp 85.000</p>
+        <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer" class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-center py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+          Pesan WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-12 sm:py-16 bg-warm-cream">
+  <div class="max-w-6xl mx-auto px-4">
+
+    <h2 class="text-xl sm:text-2xl font-bold text-center text-soft-brown mb-3 sm:mb-4">
+      Kids Cakes Collection 🎈
+    </h2>
+
+    <p class="text-center text-sm sm:text-base text-gray-600 mb-8 sm:mb-10 px-4">
+      Kue lucu &amp; colorful, kebahagiaan si kecil 🎂
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-pink-50">
+          <img src="https://i.imgur.com/Vwd6E8A.png" alt="Kids Cake Karakter"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Karakter 12 cm
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Warna ceria &amp; rasa vanilla
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Halal • ✔ Kids Friendly
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-blue-50">
+          <img src="https://i.imgur.com/l18sfCB.png" alt="Kids Cake Cartoon 01"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Cartoon 01 12 cm
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Tema karakter favorit
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Custom Tema • ✔ Halal
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/u1oWLF8.png" alt="Kids Cake Animal"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Animal karakter 12 cm
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Bentuk hewan lucu
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/3ErsMgk.png" alt="Kids Cake Dino"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Karakter 12 cm
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Dinosaurus menggemaskan
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/PBJLYhy.png" alt="Kids Cake Unicorn"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Karakter 12 cm
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Unicorn penuh warna
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/6fZ0iOO.png" alt="Kids Cake Shark"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Karakter Shark 12 cm
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Baby shark yang lucu
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/xTWOjQe.png" alt="Kids Cake Princess"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Princess
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Tema putri kesayangan
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/SOXX18I.png" alt="Kids Cake Cartoon Fun"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Cartoon Fun
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Kartun favorit anak
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/ALH5gyG.png" alt="Kids Cake Teddy Bear"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Karakter Teddy Bear
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Beruang yang menggemaskan
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/t4iDIJw.png" alt="Kids Cake Superhero"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Superhero 12
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Pahlawan cilik
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/YDlO5U8.png" alt="Kids Cake Spiderman"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake  Karakter Spiderman 12
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Spiderman favorit
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/S3IYN7W.png" alt="Kids Cake Spiderman 20"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Spiderman 12 cm
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Spiderman favorit
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/w4KQUV8.png" alt="Kids Cake Boneka"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Karakter 12
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Boneka lucu favorit anak
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/8ExyrbE.png" alt="Kids Cake Kartun 1"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Karakter Kartun 12
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Kartun favorit anak
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden product-card">
+        <div class="h-48 sm:h-56 flex items-center justify-center bg-yellow-50">
+          <img src="https://i.imgur.com/y73isbd.png" alt="Kids Cake Kalender"
+               class="max-h-full max-w-full object-contain product-image">
+        </div>
+        <div class="p-4 sm:p-5 text-center">
+          <h3 class="font-semibold text-soft-brown product-name text-base sm:text-lg">
+            Kids Cake Kalender 12
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-2">
+            Tema kalender ulang tahun
+          </p>
+          <p class="text-xs text-green-600 mb-2">
+            ✔ Tanpa Alkohol • ✔ Aman Anak
+          </p>
+          <p class="font-bold text-yellow-600 mb-3 product-price text-base sm:text-lg">
+            Rp 100.000
+          </p>
+          <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+             class="order-button block bg-green-500 hover:bg-green-600 active:bg-green-700
+             text-white py-2.5 sm:py-3 rounded-xl text-sm sm:text-base transition-colors">
+            Pesan WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-12 sm:py-16 bg-butter">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-xl sm:text-2xl font-bold text-center text-soft-brown mb-8 sm:mb-10">
+      Sempurnakan Perayaan Anda
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+      <div class="bg-white rounded-xl p-5 sm:p-6 text-center shadow">
+        <h3 class="font-semibold mb-2 text-base sm:text-lg">💌 Kartu Ucapan</h3>
+        <p class="font-bold text-yellow-600 text-base sm:text-lg">Rp 5.000</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 sm:p-6 text-center shadow">
+        <h3 class="font-semibold mb-2 text-base sm:text-lg">🕯️ Lilin Angka</h3>
+        <p class="font-bold text-yellow-600 text-base sm:text-lg">Rp 4.000</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 sm:p-6 text-center shadow">
+        <h3 class="font-semibold mb-2 text-base sm:text-lg">✨ Topper Acrylic</h3>
+        <p class="font-bold text-yellow-600 text-base sm:text-lg">Rp 8.000</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-4 pb-6 sm:pb-8">
+  <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-4 sm:p-5 text-center">
+    <p class="text-xs sm:text-sm text-soft-brown font-medium leading-relaxed">
+      📌 <span class="font-semibold">Open PO</span> —
+      untuk pemesanan <span class="font-semibold">ukuran &amp; bentuk custom</span>,
+      silakan hubungi kami via
+      <a href="https://wa.me/6285786404647" target="_blank" rel="noopener noreferrer"
+         class="text-green-600 font-semibold hover:underline">
+        WhatsApp
+      </a>.
+    </p>
+  </div>
+</div>
+
+<footer class="bg-soft-brown text-white py-6 sm:py-8 text-center text-xs sm:text-sm">
+  <p class="font-semibold text-base sm:text-lg mb-1">HERS'CAKE</p>
+  <p class="opacity-80">100% Halal • Premium • Fresh</p>
+</footer>
+
+<script>
+  const WA_NUMBER = '6285786404647';
+  const WA_BASE_URL = `https://wa.me/${WA_NUMBER}`;
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const productImages = document.querySelectorAll('.product-image');
+  const body = document.body;
+  let savedScrollY = 0;
+
+  function openLightbox(src, alt) {
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || 'Product preview';
+
+    lightbox.classList.add('active');
+    body.classList.add('lightbox-open');
+    body.style.top = `-${savedScrollY}px`;
+  }
+
+  function closeLightbox() {
+    if (!lightbox.classList.contains('active')) {
+      return;
+    }
+
+    lightbox.classList.remove('active');
+    body.classList.remove('lightbox-open');
+    body.style.top = '';
+    window.scrollTo(0, savedScrollY);
+
+    lightboxImg.src = '';
+  }
+
+  productImages.forEach((img) => {
+    img.setAttribute('role', 'button');
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('aria-label', `Lihat gambar ${img.alt}`);
+
+    img.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openLightbox(img.src, img.alt);
+    });
+
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(img.src, img.alt);
+      }
+    });
+  });
+
+  lightboxClose.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeLightbox();
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  lightboxImg.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+      closeLightbox();
+    }
+  });
+
+  document.querySelectorAll('.order-button').forEach((btn) => {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      const card = this.closest('.product-card');
+      if (!card) {
+        window.open(WA_BASE_URL, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      const nameElement = card.querySelector('.product-name');
+      const priceElement = card.querySelector('.product-price');
+      const name = nameElement ? nameElement.textContent.trim() : 'produk';
+      const price = priceElement ? priceElement.textContent.trim() : '';
+
+      const message = price
+        ? `Halo, saya ingin pesan ${name} (${price})`
+        : `Halo, saya ingin pesan ${name}`;
+      const whatsappUrl = `${WA_BASE_URL}?text=${encodeURIComponent(message)}`;
+
+      const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      if (!popup) {
+        window.location.href = whatsappUrl;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
